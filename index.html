@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>War Game: The Cinema Detective Escape Room</title>
+  <style>
+    /* ==========================================================================
+       Vintage WWI Field Journal & Watercolor Cinema Theme
+       100% self-contained single file — zero external dependencies
+       ========================================================================== */
+    :root {
+      --bg-parchment: #f5efe2;
+      --bg-paper: #fcf9f2;
+      --bg-journal-dark: #28312b;
+      --bg-journal-slate: #394851;
+      --ink-main: #23201b;
+      --ink-soft: #575044;
+      --olive-accent: #4c6248;
+      --olive-tint: #e4ede2;
+      --sky-blue: #466880;
+      --sky-tint: #e3eef5;
+      --gold-brass: #c28d38;
+      --gold-glow: #e8be6b;
+      --gold-tint: #fbf3df;
+      --coral-try: #b5473c;
+      --coral-tint: #fae7e5;
+      --green-win: #2e7044;
+      --green-tint: #dff2e5;
+      --border-tan: #d2c6b0;
+      --shadow-card: 0 8px 22px rgba(35, 32, 27, 0.09);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-parchment);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(70, 104, 128, 0.11), transparent 44%),
+        radial-gradient(circle at 88% 15%, rgba(194, 141, 56, 0.12), transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(76, 98, 72, 0.11), transparent 52%);
+      color: var(--ink-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .serif {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--bg-journal-dark), var(--bg-journal-slate));
+      color: #fcf9f2;
+      padding: 1.15rem 1.5rem;
+      border-bottom: 4px solid var(--gold-brass);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-glow) 0%, var(--gold-brass) 75%, #755119 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(232, 190, 107, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+      color: #fffcf5;
+      letter-spacing: 0.01em;
+    }
+
+    .brand p {
+      font-size: 0.86rem;
+      color: #d9d1c3;
+    }
+
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .hud-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(232, 190, 107, 0.45);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #fff9ec;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-top {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff9ec;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-top:hover {
+      background: var(--gold-brass);
+      border-color: var(--gold-glow);
+      color: #1c170f;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1020px;
+      width: 100%;
+      margin: 1.4rem auto 2.5rem;
+      padding: 0 1rem;
+      flex: 1;
+    }
+
+    /* Progress & Chamber Map Card */
+    .map-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-tan);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.4rem;
+    }
+
+    .map-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .map-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e7dfd0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--olive-accent), var(--green-win));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* 5-Digit Vault Code Slots */
+    .vault-digits {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .digit-slot {
+      width: 42px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      border: 2px dashed var(--border-tan);
+      background: #efe8da;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+      transition: all 0.3s ease;
+    }
+
+    .digit-slot small {
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .digit-slot.unlocked {
+      border: 2px solid var(--gold-brass);
+      background: linear-gradient(180deg, #fff9ea, #f4e0b5);
+      color: #5e3e0b;
+      transform: scale(1.06);
+      box-shadow: 0 3px 10px rgba(194, 141, 56, 0.28);
+    }
+
+    /* Chamber Map Tabs */
+    .chamber-map {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.55rem;
+    }
+
+    .map-btn {
+      background: #efe8da;
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .map-btn:hover {
+      background: #e7decb;
+      border-color: var(--sky-blue);
+    }
+
+    .map-btn.active {
+      background: var(--bg-journal-slate);
+      color: #fffcf5;
+      border-color: var(--gold-brass);
+      box-shadow: 0 4px 12px rgba(40, 49, 43, 0.22);
+    }
+
+    .map-btn.done:not(.active) {
+      background: var(--green-tint);
+      border-color: var(--green-win);
+      color: #1c472a;
+    }
+
+    .map-btn-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .map-btn-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Chamber Panel */
+    .chamber-box {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-tan);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .chamber-header {
+      border-bottom: 2px solid var(--border-tan);
+      padding-bottom: 1rem;
+      margin-bottom: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+
+    .chamber-header h2 {
+      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+      color: var(--bg-journal-dark);
+    }
+
+    .chamber-story {
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+      margin-top: 0.3rem;
+      max-width: 700px;
+    }
+
+    .chamber-pill {
+      background: var(--olive-tint);
+      border: 1px solid var(--olive-accent);
+      color: var(--olive-accent);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Question Cards */
+    .questions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .q-card {
+      background: #ffffff;
+      border: 1px solid #dfd6c5;
+      border-left: 6px solid var(--sky-blue);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      transition: all 0.25s ease;
+    }
+
+    .q-card.solved {
+      border-left-color: var(--green-win);
+      background: #f9fdfb;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .q-tag {
+      display: inline-block;
+      background: var(--sky-tint);
+      color: var(--sky-blue);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+
+    .q-card.solved .q-tag {
+      background: var(--green-tint);
+      color: var(--green-win);
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .btn-clue {
+      background: var(--gold-tint);
+      border: 1px solid var(--gold-brass);
+      color: #704c12;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .btn-clue:hover {
+      background: #f6e6c0;
+    }
+
+    .clue-drawer {
+      display: none;
+      background: var(--gold-tint);
+      border: 1px dashed var(--gold-brass);
+      color: #5c3e0e;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .clue-drawer.open {
+      display: block;
+    }
+
+    /* 3 Clear Multiple Choice Buttons */
+    .choices-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+
+    .choice-btn {
+      background: #f8f5ee;
+      border: 2px solid #d7cdbb;
+      border-radius: var(--radius-sm);
+      padding: 0.78rem 1rem;
+      text-align: left;
+      font-size: 0.98rem;
+      color: var(--ink-main);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: var(--sky-tint);
+      border-color: var(--sky-blue);
+      transform: translateX(3px);
+    }
+
+    .choice-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e6decb;
+      color: var(--ink-main);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-btn.wrong {
+      background: var(--coral-tint);
+      border-color: var(--coral-try);
+      color: var(--coral-try);
+    }
+
+    .choice-btn.wrong .choice-letter {
+      background: var(--coral-try);
+      color: #fff;
+    }
+
+    .choice-btn.correct {
+      background: var(--green-tint);
+      border-color: var(--green-win);
+      color: #184226;
+      font-weight: 700;
+    }
+
+    .choice-btn.correct .choice-letter {
+      background: var(--green-win);
+      color: #fff;
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    /* Encouraging Feedback Box */
+    .feedback-banner {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+
+    .feedback-banner.success {
+      background: var(--green-tint);
+      color: #1a4729;
+      border: 1px solid #9fd1b0;
+    }
+
+    .feedback-banner.retry {
+      background: var(--coral-tint);
+      color: #822b23;
+      border: 1px solid #e5a9a3;
+    }
+
+    /* Chamber Unlock Footer */
+    .chamber-footer {
+      margin-top: 1.6rem;
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      background: #efe8da;
+      border: 2px solid var(--border-tan);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .chamber-footer.celebrate {
+      background: linear-gradient(135deg, #fdf5e2, #f4e1b8);
+      border-color: var(--gold-brass);
+      animation: pulseGold 0.7s ease;
+    }
+
+    @keyframes pulseGold {
+      0% { transform: scale(0.98); }
+      50% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+
+    .btn-advance {
+      background: var(--bg-journal-slate);
+      color: #fffcf5;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 1.35rem;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-advance:hover {
+      background: #232d33;
+    }
+
+    /* Final Vault & Victory Screen */
+    .vault-screen {
+      background: linear-gradient(180deg, #29322c, #1d2420);
+      color: #fcf9f2;
+      border: 3px solid var(--gold-brass);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.35rem;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .vault-screen h2 {
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      color: var(--gold-glow);
+      margin-bottom: 0.5rem;
+    }
+
+    .reminder-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(232, 190, 107, 0.4);
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-md);
+      margin: 0.85rem auto 1.35rem;
+      font-size: 0.92rem;
+    }
+
+    .code-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .vault-input {
+      width: 56px;
+      height: 68px;
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--gold-brass);
+      background: #141916;
+      color: var(--gold-glow);
+    }
+
+    .vault-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(232, 190, 107, 0.45);
+    }
+
+    .btn-open-vault {
+      background: linear-gradient(135deg, var(--gold-glow), var(--gold-brass));
+      color: #1c160b;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 0.9rem 2.1rem;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(232, 190, 107, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-open-vault:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Peace & Remembrance Certificate */
+    .certificate-box {
+      display: none;
+      margin-top: 1.8rem;
+      background: var(--bg-paper);
+      color: var(--ink-main);
+      border: 5px double var(--gold-brass);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .certificate-box.show {
+      display: block;
+      animation: pulseGold 0.6s ease;
+    }
+
+    .certificate-box h3 {
+      font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+      color: var(--green-win);
+      margin-bottom: 0.35rem;
+    }
+
+    .name-input-wrap {
+      margin: 1.1rem auto;
+      max-width: 420px;
+    }
+
+    .student-name-input {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border: 2px solid var(--gold-brass);
+      border-radius: var(--radius-sm);
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      background: #fffdf8;
+      color: var(--ink-main);
+    }
+
+    .cert-stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin: 1.2rem 0;
+    }
+
+    .cert-pill {
+      background: #efe8da;
+      border: 1px solid var(--border-tan);
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .btn-print {
+      background: var(--olive-accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 1.35rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    .btn-print:hover {
+      background: #3a4d37;
+    }
+
+    /* Teacher Quick Answer Key Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 24, 21, 0.74);
+      z-index: 1000;
+      padding: 1rem;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--gold-brass);
+      border-radius: var(--radius-lg);
+      max-width: 760px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 1.5rem;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--border-tan);
+      padding-bottom: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-close-modal {
+      background: var(--coral-try);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .key-scroll {
+      max-height: 64vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding-right: 0.35rem;
+    }
+
+    .key-row {
+      background: #fff;
+      border: 1px solid #dfd6c5;
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.15rem;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--border-tan);
+      background: rgba(252, 249, 242, 0.75);
+    }
+
+    @media print {
+      header, .map-card, .vault-screen > h2, .vault-screen > p, .reminder-strip, .code-row, .btn-open-vault, .btn-print, footer {
+        display: none !important;
+      }
+      .vault-screen {
+        background: #fff !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      .certificate-box {
+        display: block !important;
+        box-shadow: none !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .chamber-box { padding: 1rem; }
+      .q-header { flex-direction: column; }
+      .vault-input { width: 46px; height: 58px; font-size: 1.45rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Cinema Detective Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="emblem" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#231c10" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polygon points="12 7 15.5 9.8 14.2 14 9.8 14 8.5 9.8"></polygon>
+          </svg>
+        </div>
+        <div>
+          <h1 class="serif">War Game: The Cinema Detective Escape Room</h1>
+          <p>25 Scene Clues from the Film &bull; Crack the 5-Digit Vault Code!</p>
+        </div>
+      </div>
+
+      <div class="hud-bar">
+        <div class="hud-badge" title="Clues Solved">
+          <span>&#11088;</span>
+          <span id="score-text">0 / 25 Solved</span>
+        </div>
+        <button type="button" class="btn-top" id="sound-toggle-btn" title="Toggle Sound Effects">&#128266; Sound: ON</button>
+        <button type="button" class="btn-top" id="teacher-key-btn">Teacher Key</button>
+        <button type="button" class="btn-top" id="restart-btn">Restart</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Escape Room Area -->
+  <main>
+    <!-- Progress Bar, 5-Digit Vault Code & Chamber Map -->
+    <section class="map-card" aria-label="Escape Room Progress">
+      <div class="map-top">
+        <span class="map-label">5-Digit Vault Passcode</span>
+        <div class="vault-digits" id="vault-digits">
+          <div class="digit-slot" id="digit-box-0"><small>Ch 1</small><span>?</span></div>
+          <div class="digit-slot" id="digit-box-1"><small>Ch 2</small><span>?</span></div>
+          <div class="digit-slot" id="digit-box-2"><small>Ch 3</small><span>?</span></div>
+          <div class="digit-slot" id="digit-box-3"><small>Ch 4</small><span>?</span></div>
+          <div class="digit-slot" id="digit-box-4"><small>Ch 5</small><span>?</span></div>
+        </div>
+      </div>
+
+      <div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <nav class="chamber-map" id="chamber-map" aria-label="Film Chambers"></nav>
+    </section>
+
+    <!-- Active Chamber or Final Vault Screen -->
+    <section id="stage-area"></section>
+  </main>
+
+  <!-- Teacher Answer Key Modal -->
+  <div class="modal-bg" id="key-modal" role="dialog" aria-modal="true" aria-labelledby="key-modal-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2 class="serif" id="key-modal-title">Teacher Answer Key &amp; Vault Code</h2>
+        <button type="button" class="btn-close-modal" id="close-modal-btn">Close</button>
+      </div>
+      <p style="margin-bottom: 0.85rem; font-size: 0.94rem; color: #394851;">
+        <strong>Final 5-Digit Vault Code:</strong> <code>3 - 1 - 4 - 2 - 5</code> (One digit unlocks automatically as students complete each chamber).
+      </p>
+      <div class="key-scroll" id="key-scroll"></div>
+    </div>
+  </div>
+
+  <footer>
+    Classroom Escape Room based on the animated film <em>War Game</em> &bull; Works offline or on GitHub Pages.
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       Web Audio Sound Effects (Gentle Clicks & Celebratory Unlock Chimes)
+       Zero external audio files needed!
+       ========================================================================== */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playTone(freq, duration, type = "sine", volume = 0.08, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {
+        // Ignore audio restrictions if blocked
+      }
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 0.16, "triangle", 0.09, 0);
+      playTone(659.25, 0.24, "triangle", 0.09, 0.09);
+    }
+
+    function playWrongSound() {
+      playTone(220, 0.18, "sine", 0.07, 0);
+    }
+
+    function playChamberUnlockSound() {
+      playTone(523.25, 0.18, "triangle", 0.1, 0);
+      playTone(659.25, 0.18, "triangle", 0.1, 0.12);
+      playTone(783.99, 0.35, "triangle", 0.11, 0.24);
+    }
+
+    function playVictorySound() {
+      playTone(523.25, 0.18, "triangle", 0.11, 0);
+      playTone(659.25, 0.18, "triangle", 0.11, 0.12);
+      playTone(783.99, 0.18, "triangle", 0.11, 0.24);
+      playTone(1046.5, 0.5, "triangle", 0.12, 0.36);
+    }
+
+    /* ==========================================================================
+       25 Student-Friendly Cinema Detective Questions (Strictly What Was Seen/Heard)
+       Vault Code: 3 - 1 - 4 - 2 - 5
+       ========================================================================== */
+    const CHAMBERS = [
+      {
+        id: 0,
+        badge: "Chamber 1",
+        title: "Chamber 1: Football in the Village",
+        story: "Remember the very beginning of the film in the sunny countryside, where the boys love playing football together.",
+        digit: "3",
+        digitReason: "There are 3 best friends/cousins (Will, Freddie, and Lacey) who join up together!",
+        questions: [
+          {
+            num: 1,
+            prompt: "What sport are Will, Freddie, and Lacey playing in the fields at the start of the film?",
+            options: [
+              "Football (soccer)",
+              "Cricket",
+              "Rugby"
+            ],
+            answer: 0,
+            clue: "Think about the ball they kick across the grass and into the goal!",
+            praise: "Spot on! They love playing football together in the sunny fields."
+          },
+          {
+            num: 2,
+            prompt: "Where do the three boys live at the beginning of the story?",
+            options: [
+              "In a quiet English village in the countryside (Suffolk)",
+              "In a busy factory city",
+              "On a royal Navy battleship"
+            ],
+            answer: 0,
+            clue: "Picture the green meadows, country lanes, and small cottages at the start.",
+            praise: "Great memory! They live in a peaceful English countryside village."
+          },
+          {
+            num: 3,
+            prompt: "What do Will, Freddie, and Lacey find out about the boys on the other football team?",
+            options: [
+              "The other team is joining the army to go to war",
+              "The other team is moving to America",
+              "The other team won a gold trophy"
+            ],
+            answer: 0,
+            clue: "After the match, they hear exciting news about what the rival players are signing up for.",
+            praise: "Exactly! They hear the rival players are joining the army."
+          },
+          {
+            num: 4,
+            prompt: "Who comes to life singing on a wall poster to urge the boys to join the army?",
+            options: [
+              "A moustache-wearing army general (Lord Kitchener) pointing his finger",
+              "A famous football referee blowing a whistle",
+              "The village baker holding a loaf of bread"
+            ],
+            answer: 0,
+            clue: "Look at the famous pointing poster on the brick wall that starts singing 'It's a game!'",
+            praise: "Yes! The pointing army leader on the poster comes alive and sings to them."
+          },
+          {
+            num: 5,
+            prompt: "What phrase does the singing poster use to make joining the war sound fun?",
+            options: [
+              "'Play the game!'",
+              "'Clean your boots!'",
+              "'Study your maps!'"
+            ],
+            answer: 0,
+            clue: "He compares going to war to their favorite sport on the field!",
+            praise: "Brilliant! He urges them to 'play the game' by enlisting."
+          }
+        ]
+      },
+      {
+        id: 1,
+        badge: "Chamber 2",
+        title: "Chamber 2: Saying Goodbye to Home",
+        story: "Before heading off on the train and ship, the boys tell their family they have joined the army.",
+        digit: "1",
+        digitReason: "You unlocked Digit #2: 1!",
+        questions: [
+          {
+            num: 6,
+            prompt: "What does Mum warn the boys when she hears they have joined the army?",
+            options: [
+              "She says war is NOT a game and they could be killed",
+              "She asks them to bring back souvenirs from Paris",
+              "She tells them to practice kicking higher"
+            ],
+            answer: 0,
+            clue: "Mum looks very worried and serious in the kitchen—she disagrees with the poster!",
+            praise: "Correct! Mum warns them that war is not a game and people get killed."
+          },
+          {
+            num: 7,
+            prompt: "How does their sister Annie react when the boys are leaving?",
+            options: [
+              "She cries because she is sad and worried to see them go",
+              "She laughs and waves a checkered flag",
+              "She sneaks into their suitcase"
+            ],
+            answer: 0,
+            clue: "Watch Annie's face as she says goodbye to her brothers/cousins.",
+            praise: "Yes! Annie cries as she says goodbye to them."
+          },
+          {
+            num: 8,
+            prompt: "What does Dad do when the boys tell him they enlisted?",
+            options: [
+              "He shakes their hands and wishes them well",
+              "He locks them in the barn",
+              "He joins the football team in their place"
+            ],
+            answer: 0,
+            clue: "Dad tries to be supportive as they head off.",
+            praise: "Right! Dad wishes them well before they leave."
+          },
+          {
+            num: 9,
+            prompt: "Which country are the boys sent across the sea to fight in?",
+            options: [
+              "France",
+              "Australia",
+              "Canada"
+            ],
+            answer: 0,
+            clue: "They cross the water on a troop ship to reach the trenches on the Western Front.",
+            praise: "Spot on! They travel across the Channel to France."
+          },
+          {
+            num: 10,
+            prompt: "How do the boys feel when they first march off in their new uniforms?",
+            options: [
+              "Excited and proud, thinking it will be a big adventure",
+              "Angry that they missed dinner",
+              "Sleepy and bored"
+            ],
+            answer: 0,
+            clue: "Think about their smiles and energy before they see the real trenches.",
+            praise: "Great job! At first, they feel proud and excited for the adventure."
+          }
+        ]
+      },
+      {
+        id: 2,
+        badge: "Chamber 3",
+        title: "Chamber 3: Life in the Muddy Trenches",
+        story: "Once they reach the front lines in France, the bright sunny fields disappear into mud, noise, and danger.",
+        digit: "4",
+        digitReason: "You unlocked Digit #3: 4!",
+        questions: [
+          {
+            num: 11,
+            prompt: "What does the ground look like when the boys arrive at the trenches?",
+            options: [
+              "Deep mud, puddles, and tangled barbed wire",
+              "Soft green grass with white painted lines",
+              "Sandy beaches with palm trees"
+            ],
+            answer: 0,
+            clue: "Remember their boots squelching through the wet, brown ground.",
+            praise: "Yes! Everything is covered in thick mud and barbed wire."
+          },
+          {
+            num: 12,
+            prompt: "Which pesky animals do we see scurrying around the trenches trying to steal food?",
+            options: [
+              "Rats and mice",
+              "Squirrels and rabbits",
+              "Seagulls and pelicans"
+            ],
+            answer: 0,
+            clue: "Small furry creatures run along the trench ledges near the soldiers' rations!",
+            praise: "Great observation! Rats and mice try to steal their food in the trenches."
+          },
+          {
+            num: 13,
+            prompt: "What happens in the sky above the trenches during the film?",
+            options: [
+              "Exploding shells light up the night sky and airplanes fight overhead",
+              "Hot air balloons drop candy",
+              "Fireworks spell out 'Happy Birthday'"
+            ],
+            answer: 0,
+            clue: "Think of the loud booms at night and the biplanes zooming through the clouds.",
+            praise: "Exactly! Bright explosions light up the dark sky and airplanes fly overhead."
+          },
+          {
+            num: 14,
+            prompt: "What canned meat do the soldiers get tired of eating every day?",
+            options: [
+              "Tinned bully beef (corned beef)",
+              "Canned peaches",
+              "Tinned sardines"
+            ],
+            answer: 0,
+            clue: "They open metal tins of meat and complain about having the exact same ration again!",
+            praise: "Spot on! They complain about eating tinned bully beef all the time."
+          },
+          {
+            num: 15,
+            prompt: "What do the boys do with the empty tin can after eating?",
+            options: [
+              "They kick it around like a football",
+              "They use it as a telescope",
+              "They plant a flower inside it"
+            ],
+            answer: 0,
+            clue: "Even in the muddy trench, they can't resist playing their favorite game!",
+            praise: "Yes! They kick the empty tin can around like a football."
+          }
+        ]
+      },
+      {
+        id: 3,
+        badge: "Chamber 4",
+        title: "Chamber 4: Christmas Eve & The Truce Match",
+        story: "Winter snow falls on the trenches, and something magical happens across the wire on Christmas.",
+        digit: "2",
+        digitReason: "You unlocked Digit #4: 2!",
+        questions: [
+          {
+            num: 16,
+            prompt: "What do the British soldiers hear drifting across from the German trenches on Christmas Eve?",
+            options: [
+              "German soldiers singing Christmas carols ('Silent Night')",
+              "A marching brass band playing circus music",
+              "Church bells ringing from London"
+            ],
+            answer: 0,
+            clue: "At first one soldier wonders if it's angels singing in the quiet night!",
+            praise: "Wonderful! They hear the German soldiers singing Christmas carols."
+          },
+          {
+            num: 17,
+            prompt: "Who walks out first in a red Father Christmas (Santa) outfit carrying a gift?",
+            options: [
+              "A German soldier dressed like Father Christmas",
+              "Lord Kitchener from the poster",
+              "Will's Dad from the village"
+            ],
+            answer: 0,
+            clue: "Look at who steps out of the German trench in red to start the friendly meeting!",
+            praise: "Yes! A German soldier dressed as Father Christmas steps out first."
+          },
+          {
+            num: 18,
+            prompt: "Where do the British and German soldiers meet to shake hands and play football?",
+            options: [
+              "In the snowy middle area between the trenches (No Man's Land)",
+              "Inside a warm village schoolhouse",
+              "On the deck of a ship"
+            ],
+            answer: 0,
+            clue: "It's the snowy ground right between the two sets of barbed wire.",
+            praise: "Correct! They meet in No Man's Land between the trenches."
+          },
+          {
+            num: 19,
+            prompt: "Besides playing football, what friendly things do the soldiers do together during the truce?",
+            options: [
+              "They talk, laugh, share treats, and even help shave each other",
+              "They build a giant snow castle",
+              "They paint their helmets bright pink"
+            ],
+            answer: 0,
+            clue: "Remember the funny scene with a razor and mirror, plus sharing food and smiles!",
+            praise: "Great eye! They chat, share treats, and even shave together."
+          },
+          {
+            num: 20,
+            prompt: "When officers blow their whistles to end the truce, what does a German soldier politely say about the ball?",
+            options: [
+              "'Excuse me, that is our ball' ('Das ist unsere Ball')",
+              "'Keep the ball forever!'",
+              "'Let's play ten more hours!'"
+            ],
+            answer: 0,
+            clue: "He runs over politely to pick up the football before going back to his trench.",
+            praise: "Spot on! He politely says, 'Excuse me, that is our ball.'"
+          }
+        ]
+      },
+      {
+        id: 4,
+        badge: "Chamber 5",
+        title: "Chamber 5: The Final Battle & Remembering Home",
+        story: "After the truce ends, the whistles blow for a big attack—and the film reaches its emotional ending.",
+        digit: "5",
+        digitReason: "You unlocked the final digit: 5! Now enter 3 - 1 - 4 - 2 - 5 at the Vault!",
+        questions: [
+          {
+            num: 21,
+            prompt: "How does the officer signal the soldiers to climb out of the trench for the big attack?",
+            options: [
+              "He kicks a football out across No Man's Land",
+              "He waves a giant yellow flag",
+              "He fires a firework rocket"
+            ],
+            answer: 0,
+            clue: "He uses the football just like the recruiting poster told them to 'play the game'!",
+            praise: "Yes! He kicks the football out onto the battlefield to start the charge."
+          },
+          {
+            num: 22,
+            prompt: "What happens to Will's friends Lacey and Freddie during the battle?",
+            options: [
+              "They are both killed in the fighting",
+              "They capture the enemy general",
+              "They find a hidden car and drive home"
+            ],
+            answer: 0,
+            clue: "Remember Mum's warning at the beginning of the film coming true.",
+            praise: "Correct. Sadly, both Lacey and Freddie are killed during the battle."
+          },
+          {
+            num: 23,
+            prompt: "Who does wounded Will find lying beside him in a muddy shell crater?",
+            options: [
+              "A wounded young German soldier",
+              "His sister Annie",
+              "The singing man from the poster"
+            ],
+            answer: 0,
+            clue: "It is a young soldier from the other side who is also hurt.",
+            praise: "Yes! Will ends up in the crater next to a wounded German soldier."
+          },
+          {
+            num: 24,
+            prompt: "What do Will and the German soldier share together in the crater?",
+            options: [
+              "Water from a canteen and family photos from home",
+              "A box of medals",
+              "A map of the trenches"
+            ],
+            answer: 0,
+            clue: "They show each other pictures of the people they love back home.",
+            praise: "Beautiful memory! They share water and look at photos of their families."
+          },
+          {
+            num: 25,
+            prompt: "At the very end of the film, what does Will picture as he closes his eyes?",
+            options: [
+              "Playing football back home in the sunny green fields with his friends",
+              "Marching in a parade in London",
+              "Riding on a noisy train"
+            ],
+            answer: 0,
+            clue: "The muddy crater fades back into the peaceful memory from the beginning of the movie.",
+            praise: "You solved all 25 clues! Will remembers playing football in the peaceful fields of home."
+          }
+        ]
+      }
+    ];
+
+    const FINAL_CODE = ["3", "1", "4", "2", "5"];
+
+    /* ==========================================================================
+       State Management
+       ========================================================================== */
+    let state = {
+      currentTab: 0, // 0..4 = Chambers 1..5, 5 = Final Vault
+      solved: {},    // { questionNum: true }
+      escaped: false,
+      studentName: ""
+    };
+
+    function isChamberDone(index) {
+      return CHAMBERS[index].questions.every((q) => Boolean(state.solved[q.num]));
+    }
+
+    function totalSolved() {
+      return Object.keys(state.solved).length;
+    }
+
+    /* ==========================================================================
+       Update Top Progress Bar, 5-Digit Slots & Chamber Map
+       ========================================================================== */
+    function updateTopUI() {
+      const count = totalSolved();
+      document.getElementById("score-text").textContent = `${count} / 25 Solved`;
+
+      const pct = Math.round((count / 25) * 100);
+      const fill = document.getElementById("progress-fill");
+      const bar = document.getElementById("progress-bar");
+      fill.style.width = `${pct}%`;
+      bar.setAttribute("aria-valuenow", String(count));
+
+      CHAMBERS.forEach((ch, idx) => {
+        const box = document.getElementById(`digit-box-${idx}`);
+        if (isChamberDone(idx)) {
+          box.classList.add("unlocked");
+          box.innerHTML = `<small>Ch ${idx + 1}</small><span>${ch.digit}</span>`;
+        } else {
+          box.classList.remove("unlocked");
+          box.innerHTML = `<small>Ch ${idx + 1}</small><span>?</span>`;
+        }
+      });
+
+      renderMap();
+    }
+
+    function renderMap() {
+      const mapEl = document.getElementById("chamber-map");
+      mapEl.innerHTML = "";
+
+      CHAMBERS.forEach((ch, idx) => {
+        const solvedCount = ch.questions.filter((q) => state.solved[q.num]).length;
+        const done = solvedCount === 5;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "map-btn" +
+          (state.currentTab === idx ? " active" : "") +
+          (done ? " done" : "");
+
+        btn.innerHTML = `
+          <span class="map-btn-top">
+            <span>${ch.badge}</span>
+            <span>${done ? "&#128275; Digit: " + ch.digit : solvedCount + "/5"}</span>
+          </span>
+          <span class="map-btn-name">${ch.title.replace(/^Chamber \d+:\s*/, "")}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          state.currentTab = idx;
+          renderStage();
+          renderMap();
+        });
+
+        mapEl.appendChild(btn);
+      });
+
+      // Final Vault Door Tab
+      const unlockedDigits = CHAMBERS.filter((_, i) => isChamberDone(i)).length;
+      const vaultBtn = document.createElement("button");
+      vaultBtn.type = "button";
+      vaultBtn.className = "map-btn" +
+        (state.currentTab === 5 ? " active" : "") +
+        (state.escaped ? " done" : "");
+
+      vaultBtn.innerHTML = `
+        <span class="map-btn-top">
+          <span>Final Vault</span>
+          <span>${state.escaped ? "&#127942; OPEN" : unlockedDigits + "/5 Digits"}</span>
+        </span>
+        <span class="map-btn-name">Unlock Certificate</span>
+      `;
+
+      vaultBtn.addEventListener("click", () => {
+        state.currentTab = 5;
+        renderStage();
+        renderMap();
+      });
+
+      mapEl.appendChild(vaultBtn);
+    }
+
+    /* ==========================================================================
+       Render Active Chamber or Final Vault Screen
+       ========================================================================== */
+    function renderStage() {
+      const stage = document.getElementById("stage-area");
+      if (state.currentTab === 5) {
+        renderVaultScreen(stage);
+        return;
+      }
+
+      const ch = CHAMBERS[state.currentTab];
+      const done = isChamberDone(state.currentTab);
+      const solvedInCh = ch.questions.filter((q) => state.solved[q.num]).length;
+
+      stage.innerHTML = `
+        <div class="chamber-box">
+          <div class="chamber-header">
+            <div>
+              <h2 class="serif">${ch.title}</h2>
+              <p class="chamber-story">${ch.story}</p>
+            </div>
+            <div class="chamber-pill">
+              ${done ? `&#128275; Digit Unlocked: ${ch.digit}` : `${solvedInCh} of 5 Clues Solved`}
+            </div>
+          </div>
+
+          <div class="questions-stack" id="questions-stack"></div>
+
+          <div class="chamber-footer ${done ? "celebrate" : ""}">
+            <div>
+              <strong style="display:block; font-size:1.02rem; margin-bottom:0.2rem;">
+                ${done
+                  ? `&#127881; Chamber ${ch.id + 1} Complete! Your Vault Digit is "${ch.digit}"`
+                  : `&#128274; Chamber ${ch.id + 1} Lock`}
+              </strong>
+              <span style="font-size:0.92rem; color:#4f483c;">
+                ${done
+                  ? ch.digitReason
+                  : "Answer all 5 movie questions above to reveal this chamber's secret digit!"}
+              </span>
+            </div>
+            <button type="button" class="btn-advance" id="next-btn">
+              ${ch.id < 4 ? `Next: Chamber ${ch.id + 2} &rarr;` : `Go to Final Vault &rarr;`}
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("next-btn").addEventListener("click", () => {
+        state.currentTab = ch.id + 1;
+        renderStage();
+        renderMap();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      const stack = document.getElementById("questions-stack");
+      ch.questions.forEach((q) => {
+        stack.appendChild(createQuestionCard(q, ch));
+      });
+    }
+
+    function createQuestionCard(q, ch) {
+      const solved = Boolean(state.solved[q.num]);
+      const card = document.createElement("article");
+      card.className = "q-card" + (solved ? " solved" : "");
+
+      const top = document.createElement("div");
+      top.className = "q-header";
+      top.innerHTML = `
+        <div>
+          <span class="q-tag">Clue #${q.num} ${solved ? "&bull; Solved &#10003;" : ""}</span>
+          <div class="q-text">${q.prompt}</div>
+        </div>
+        <button type="button" class="btn-clue">&#128269; Need a Hint?</button>
+      `;
+
+      const clueBox = document.createElement("div");
+      clueBox.className = "clue-drawer";
+      clueBox.innerHTML = `<strong>Cinema Hint:</strong> ${q.clue}`;
+
+      top.querySelector(".btn-clue").addEventListener("click", () => {
+        clueBox.classList.toggle("open");
+      });
+
+      card.appendChild(top);
+      card.appendChild(clueBox);
+
+      const feedback = document.createElement("div");
+      feedback.className = "feedback-banner" + (solved ? " show success" : "");
+      if (solved) {
+        feedback.textContent = `✓ ${q.praise}`;
+      }
+
+      const list = document.createElement("div");
+      list.className = "choices-list";
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        const letter = String.fromCharCode(65 + idx);
+        btn.innerHTML = `<span class="choice-letter">${letter}</span><span>${opt}</span>`;
+
+        if (solved) {
+          btn.disabled = true;
+          if (idx === q.answer) {
+            btn.classList.add("correct");
+          }
+        } else {
+          btn.addEventListener("click", () => {
+            if (idx === q.answer) {
+              const wasChamberDone = isChamberDone(ch.id);
+              state.solved[q.num] = true;
+              const nowChamberDone = isChamberDone(ch.id);
+
+              if (!wasChamberDone && nowChamberDone) {
+                playChamberUnlockSound();
+              } else {
+                playCorrectSound();
+              }
+
+              updateTopUI();
+              renderStage();
+            } else {
+              playWrongSound();
+              btn.classList.add("wrong");
+              feedback.className = "feedback-banner show retry";
+              feedback.innerHTML = `Not quite! Try another choice—or click <strong>"Need a Hint?"</strong> above for a helpful reminder from the movie.`;
+            }
+          });
+        }
+
+        list.appendChild(btn);
+      });
+
+      card.appendChild(list);
+      card.appendChild(feedback);
+      return card;
+    }
+
+    /* ==========================================================================
+       Final Vault Screen & Peace and Remembrance Certificate
+       ========================================================================== */
+    function renderVaultScreen(stage) {
+      const unlockedList = CHAMBERS.map((ch, idx) =>
+        isChamberDone(idx) ? `<strong>Ch ${idx + 1}: ${ch.digit}</strong>` : `Ch ${idx + 1}: ?`
+      );
+
+      stage.innerHTML = `
+        <div class="vault-screen">
+          <h2 class="serif">The Cinema Detective Vault</h2>
+          <p style="max-width: 580px; margin: 0 auto; color: #e2dacb;">
+            Enter the 5 digits you discovered across the five chambers of <em>War Game</em> to unlock your Peace &amp; Remembrance Certificate!
+          </p>
+
+          <div class="reminder-strip">
+            <span>Your Discovered Digits:</span>
+            <span>${unlockedList.join(" &nbsp;|&nbsp; ")}</span>
+          </div>
+
+          <div class="code-row">
+            <input type="text" maxlength="1" inputmode="numeric" class="vault-input" id="v-0" value="${state.escaped ? FINAL_CODE[0] : (isChamberDone(0) ? CHAMBERS[0].digit : "")}" aria-label="Digit 1" />
+            <input type="text" maxlength="1" inputmode="numeric" class="vault-input" id="v-1" value="${state.escaped ? FINAL_CODE[1] : (isChamberDone(1) ? CHAMBERS[1].digit : "")}" aria-label="Digit 2" />
+            <input type="text" maxlength="1" inputmode="numeric" class="vault-input" id="v-2" value="${state.escaped ? FINAL_CODE[2] : (isChamberDone(2) ? CHAMBERS[2].digit : "")}" aria-label="Digit 3" />
+            <input type="text" maxlength="1" inputmode="numeric" class="vault-input" id="v-3" value="${state.escaped ? FINAL_CODE[3] : (isChamberDone(3) ? CHAMBERS[3].digit : "")}" aria-label="Digit 4" />
+            <input type="text" maxlength="1" inputmode="numeric" class="vault-input" id="v-4" value="${state.escaped ? FINAL_CODE[4] : (isChamberDone(4) ? CHAMBERS[4].digit : "")}" aria-label="Digit 5" />
+          </div>
+
+          <button type="button" class="btn-open-vault" id="open-vault-btn">
+            ${state.escaped ? "Vault Unlocked! &#127942;" : "Unlock the Vault"}
+          </button>
+
+          <div id="vault-msg" style="color: #f5aba6; font-weight: 700; margin-top: 0.9rem; display: none;"></div>
+
+          <div class="certificate-box ${state.escaped ? "show" : ""}" id="cert-box">
+            <div style="font-size: 2.2rem; margin-bottom: 0.25rem;">&#128330;&#65039; &#9917; &#127942;</div>
+            <h3 class="serif">Peace &amp; Remembrance Certificate</h3>
+            <p style="color: #575044; max-width: 580px; margin: 0.35rem auto;">
+              Awarded for solving the Cinema Detective Escape Room and remembering the story of friendship, peace, and humanity in <em>War Game</em>.
+            </p>
+
+            <div class="name-input-wrap">
+              <label for="student-name" style="display:block; font-size:0.84rem; font-weight:700; color:#575044; margin-bottom:0.3rem;">
+                Type Student or Team Name:
+              </label>
+              <input type="text" id="student-name" class="student-name-input" placeholder="Enter your name or team name..." value="${state.studentName.replace(/"/g, "&quot;")}" />
+            </div>
+
+            <div class="cert-stats">
+              <div class="cert-pill">Clues Solved: ${totalSolved()} / 25</div>
+              <div class="cert-pill">Vault Code: 3 - 1 - 4 - 2 - 5</div>
+              <div class="cert-pill">Rank: Master Cinema Detective</div>
+            </div>
+
+            <button type="button" class="btn-print" id="print-cert-btn">&#128424;&#65039; Print / Save Certificate</button>
+          </div>
+        </div>
+      `;
+
+      const inputs = [0, 1, 2, 3, 4].map((i) => document.getElementById(`v-${i}`));
+      inputs.forEach((inp, idx) => {
+        inp.addEventListener("input", () => {
+          inp.value = inp.value.replace(/[^0-9]/g, "");
+          if (inp.value && idx < 4) inputs[idx + 1].focus();
+        });
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Backspace" && !inp.value && idx > 0) inputs[idx - 1].focus();
+          if (e.key === "Enter") document.getElementById("open-vault-btn").click();
+        });
+      });
+
+      document.getElementById("open-vault-btn").addEventListener("click", () => {
+        const entered = inputs.map((i) => i.value.trim()).join("");
+        const msg = document.getElementById("vault-msg");
+
+        if (entered === FINAL_CODE.join("")) {
+          state.escaped = true;
+          msg.style.display = "none";
+          playVictorySound();
+          updateTopUI();
+          renderStage();
+        } else {
+          playWrongSound();
+          msg.style.display = "block";
+          msg.textContent = "Almost! Check the reminder strip above to make sure all 5 digits match your completed chambers.";
+        }
+      });
+
+      const nameField = document.getElementById("student-name");
+      if (nameField) {
+        nameField.addEventListener("input", (e) => {
+          state.studentName = e.target.value;
+        });
+      }
+
+      const printBtn = document.getElementById("print-cert-btn");
+      if (printBtn) {
+        printBtn.addEventListener("click", () => window.print());
+      }
+    }
+
+    /* ==========================================================================
+       Header Buttons (Sound Toggle, Teacher Answer Key & Restart)
+       ========================================================================== */
+    document.getElementById("sound-toggle-btn").addEventListener("click", (e) => {
+      soundEnabled = !soundEnabled;
+      e.target.innerHTML = soundEnabled ? "&#128266; Sound: ON" : "&#128263; Sound: OFF";
+      if (soundEnabled) playCorrectSound();
+    });
+
+    document.getElementById("teacher-key-btn").addEventListener("click", () => {
+      const scroll = document.getElementById("key-scroll");
+      scroll.innerHTML = "";
+      CHAMBERS.forEach((ch) => {
+        const hdr = document.createElement("div");
+        hdr.style.cssText = "font-weight:800; color:#28312b; margin-top:0.5rem; border-bottom:1px solid #d2c6b0; padding-bottom:0.2rem;";
+        hdr.textContent = `${ch.title} (Digit: ${ch.digit})`;
+        scroll.appendChild(hdr);
+
+        ch.questions.forEach((q) => {
+          const row = document.createElement("div");
+          row.className = "key-row";
+          row.innerHTML = `<strong>Q${q.num}:</strong> ${q.prompt}<br><span style="color:#2e7044; font-weight:700;">Answer:</span> ${q.options[q.answer]}`;
+          scroll.appendChild(row);
+        });
+      });
+      document.getElementById("key-modal").classList.add("open");
+    });
+
+    document.getElementById("close-modal-btn").addEventListener("click", () => {
+      document.getElementById("key-modal").classList.remove("open");
+    });
+
+    document.getElementById("key-modal").addEventListener("click", (e) => {
+      if (e.target.id === "key-modal") {
+        document.getElementById("key-modal").classList.remove("open");
+      }
+    });
+
+    document.getElementById("restart-btn").addEventListener("click", () => {
+      state = {
+        currentTab: 0,
+        solved: {},
+        escaped: false,
+        studentName: ""
+      };
+      updateTopUI();
+      renderStage();
+    });
+
+    /* ==========================================================================
+       Start the Escape Room
+       ========================================================================== */
+    updateTopUI();
+    renderStage();
+  </script>
+</body>
+</html>
